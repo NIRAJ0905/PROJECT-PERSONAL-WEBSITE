@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIRAJ MUKESH PINGALE - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2b7a78; /* A deep teal */
+            --secondary-color: #3aa283; /* A bright sea green */
+            --accent-color: #61f9d5; /* A vibrant neon teal */
+            --text-light: #eef1f1;
+            --text-dark: #1f2833;
+            --bg-dark: #121212; /* Very dark background */
+            --card-bg: rgba(255, 255, 255, 0.05); /* Semi-transparent for glass effect */
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.2);
+            --neon-shadow: 0 0 10px var(--accent-color), 0 0 20px var(--accent-color);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: var(--text-light);
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 10% 20%, #1e1e1e, #121212, #1e1e1e);
+            background-size: 400% 400%;
+            animation: background-pulse 15s ease-in-out infinite;
+        }
+        
+        @keyframes background-pulse {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 0;
+            background-color: transparent;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .profile-picture {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            border: 5px solid var(--accent-color);
+            margin-bottom: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 20px rgba(97, 249, 213, 0.5);
+        }
+
+        .profile-picture:hover {
+            transform: scale(1.1);
+            box-shadow: var(--neon-shadow);
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin: 0 0 5px;
+            color: var(--text-light);
+            text-shadow: 0 0 5px var(--accent-color);
+        }
+
+        header h2 {
+            font-size: 1.2em;
+            color: var(--secondary-color);
+            font-weight: 400;
+            margin-top: 0;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .contact-item:hover {
+            color: var(--accent-color);
+            transform: translateY(-5px);
+            text-shadow: 0 0 5px var(--accent-color);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+            backdrop-filter: blur(10px); /* Frosted glass effect */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fade-in 1s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(97, 249, 213, 0.3);
+        }
+
+        h3 {
+            font-size: 2em;
+            margin-top: 0;
+            color: var(--text-light);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 3px var(--accent-color);
+        }
+        
+        h4 {
+            font-size: 1.5em;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        ul.skills-list, ul.hobbies-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        ul.skills-list li, ul.hobbies-list li {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: transform 0.2s ease-in-out, background-color 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        ul.skills-list li:hover, ul.hobbies-list li:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            border-color: var(--accent-color);
+            box-shadow: var(--neon-shadow);
+        }
+
+        .project-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .project-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .project-technologies {
+            margin-top: 10px;
+        }
+
+        .project-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .project-links a:hover {
+            color: var(--text-light);
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            background-color: transparent;
+            color: var(--text-light);
+            border-radius: 5px;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-button {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border: 1px solid var(--primary-color);
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .form-button:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--neon-shadow);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="image.jpg" alt="Profile Picture of Niraj" class="profile-picture">
+            <h1>NIRAJ MUKESH PINGALE</h1>
+            <h2>Computer Science Engineering @ SRM | Aspiring Tech Entrepreneur | Exploring Smart Logistics & HealthTech.</h2>
+            <div class="contact-links">
+                <span class="contact-item"><i class="fas fa-envelope icon"></i> np0753@srmist.edu.in</span>
+                <a href="http://linkedin.com/in/niraj-pingale-723452380" class="contact-item" target="_blank"><i class="fab fa-linkedin icon"></i> LinkedIn</a>
+                <a href="https://github.com/NIRAJ0905" class="contact-item" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+        </header>
+
+        <main>
+            <section id="about" class="card">
+                <h3>About Me</h3>
+                <p>I am a Computer Science Engineering student at SRM University with a strong interest in technology-driven problem solving. I am exploring opportunities to build impactful solutions in Smart Last-Mile Logistics and HealthTech. I am passionate about innovation, entrepreneurship, and leveraging technology to improve everyday lives. My long-term vision is to create scalable global solutions that merge efficiency with social impact. Currently, I am focused on strengthening my technical foundation, collaborating on projects, and learning from experienced professionals in the tech and startup ecosystem.</p>
+            </section>
+
+            <section id="education" class="card">
+                <h3>Education</h3>
+                <div class="education-item">
+                    <h4>SRM Institute of Science and Technology (SRMIST)</h4>
+                    <p><strong>Bachelor of Technology in Computer Science Engineering (Core)</strong> | 2025 - 2029</p>
+                    <p>Currently in my first year, I am building a strong foundation in core computer science principles. My curriculum is focused on preparing me for the challenges of modern software development and innovation.</p>
+                </div>
+                <div class="education-item">
+                    <h4>North Point School, ICSE</h4>
+                    <p><strong>Secondary School (1st - 10th Standard)</strong> | Completed 10th grade with a remarkable **96.7%**</p>
+                    <p>My foundational academic journey provided me with a strong, discipline-driven education that has shaped my analytical and problem-solving skills.</p>
+                </div>
+            </section>
+
+            <section id="skills" class="card">
+                <h3>Skills</h3>
+                <ul class="skills-list">
+                    <li>Python</li>
+                    <li>Web Development</li>
+                    <li>Engineering</li>
+                    <li>Project Management</li>
+                    <li>English</li>
+                    <li>Research Skills</li>
+                    <li>Marketing</li>
+                    <li>Training</li>
+                    <li>Communication Strategy</li>
+                    <li>Analytical Skills</li>
+                    <li>Finance</li>
+                    <li>C Programming</li>
+                    <li>Data Analysis</li>
+                    <li>Problem Solving</li>
+                </ul>
+            </section>
+            
+            <section id="projects" class="card">
+                <h3>Projects</h3>
+                <div class="project-item">
+                    <h4>First Portfolio Website</h4>
+                    <p>A simple, single-page portfolio website demonstrating foundational web development skills in a clean, modern design.</p>
+                    <ul class="skills-list project-technologies">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="https://project-basic-website.vercel.app/" target="_blank"><i class="fas fa-external-link-alt"></i> View Project</a>
+                        <a href="https://github.com/NIRAJ0905/PROJECT-BASIC-WEBSITE" target="_blank"><i class="fab fa-github"></i> GitHub Code</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="hobbies" class="card">
+                <h3>Hobbies & Interests</h3>
+                <ul class="hobbies-list">
+                    <li>Solving Puzzles 🧩</li>
+                    <li>Reading Tech Blogs 📖</li>
+                    <li>Exploring Entrepreneurial Case Studies 💡</li>
+                    <li>Listening to Podcasts on Innovation 🎧</li>
+                    <li>Collaborating on Open-Source Projects 🤝</li>
+                </ul>
+        </main>
+    </div>
+</body>
+</html>
